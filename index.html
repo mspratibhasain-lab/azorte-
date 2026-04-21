@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZORTE | New Season Edit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5efe6;
+  --paper: rgba(255, 250, 244, 0.78);
+  --panel: #fffaf4;
+  --panel-strong: #f0e4d4;
+  --ink: #1f1a17;
+  --muted: #6a5d54;
+  --accent: #b4542f;
+  --accent-deep: #8f3718;
+  --line: rgba(31, 26, 23, 0.08);
+  --shadow: 0 20px 60px rgba(63, 41, 26, 0.12);
+  --radius-xl: 32px;
+  --radius-lg: 24px;
+  --radius-md: 18px;
+  --radius-sm: 999px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(210, 151, 92, 0.30), transparent 28%),
+    radial-gradient(circle at right 15%, rgba(180, 84, 47, 0.22), transparent 22%),
+    linear-gradient(180deg, #f7f0e7 0%, #f2e6d7 42%, #eadccf 100%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 85%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.page-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 22px auto 48px;
+}
+
+.site-header {
+  position: sticky;
+  top: 16px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 22px;
+  backdrop-filter: blur(18px);
+  background: rgba(255, 248, 240, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff7ee;
+  background: linear-gradient(135deg, var(--accent) 0%, #d08757 100%);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.brand-copy strong,
+.hero-copy h1,
+.section-copy h2,
+.story-card h3,
+.product-card h3,
+.contact-copy h2 {
+  font-family: "Cormorant Garamond", serif;
+}
+
+.brand-copy strong {
+  display: block;
+  font-size: 1.1rem;
+  letter-spacing: 0.25em;
+}
+
+.brand-copy span {
+  color: var(--muted);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--ink);
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: min(290px, 100%);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(31, 26, 23, 0.08);
+}
+
+.search-wrap input {
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+}
+
+.badge-button,
+.primary-button,
+.secondary-button,
+.product-button,
+.submit-button {
+  border: 0;
+  cursor: pointer;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, background 0.28s ease, color 0.28s ease;
+}
+
+.badge-button {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: #fff7ee;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr;
+  gap: 22px;
+  margin-top: 22px;
+}
+
+.hero-panel,
+.hero-side,
+.story-card,
+.collection-panel,
+.lookbook-card,
+.contact-panel,
+.footer-bar {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+}
+
+.hero-panel {
+  min-height: 690px;
+  padding: 36px;
+  display: flex;
+  align-items: flex-end;
+  background:
+    linear-gradient(180deg, rgba(24, 14, 9, 0.02), rgba(24, 14, 9, 0.72)),
+    url("https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=80") center/cover;
+}
+
+.hero-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(219, 180, 137, 0.14), transparent 55%);
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 540px;
+  color: #fff9f4;
+  animation: riseIn 0.9s ease both;
+}
+
+.kicker,
+.section-tag,
+.meta-pill,
+.product-meta,
+.contact-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+.kicker {
+  background: rgba(255, 250, 244, 0.18);
+  border: 1px solid rgba(255, 250, 244, 0.24);
+}
+
+.hero-copy h1 {
+  margin: 18px 0 14px;
+  font-size: clamp(3.8rem, 9vw, 6.9rem);
+  line-height: 0.9;
+  font-weight: 600;
+}
+
+.hero-copy p {
+  margin: 0;
+  max-width: 470px;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(255, 249, 244, 0.84);
+}
+
+.hero-actions,
+.product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.primary-button,
+.secondary-button,
+.submit-button {
+  padding: 14px 22px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+}
+
+.primary-button,
+.submit-button {
+  background: var(--accent);
+  color: #fff7ef;
+  box-shadow: 0 18px 30px rgba(143, 55, 24, 0.24);
+}
+
+.secondary-button {
+  background: rgba(255, 249, 244, 0.14);
+  color: #fff9f4;
+  border: 1px solid rgba(255, 249, 244, 0.22);
+}
+
+.primary-button:hover,
+.secondary-button:hover,
+.badge-button:hover,
+.product-button:hover,
+.submit-button:hover {
+  transform: translateY(-2px);
+}
+
+.hero-side {
+  min-height: 690px;
+  display: grid;
+  gap: 22px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.story-card,
+.collection-panel,
+.lookbook-card,
+.contact-panel,
+.footer-bar {
+  background: var(--paper);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.story-card {
+  padding: 28px;
+  background:
+    linear-gradient(135deg, rgba(255, 245, 236, 0.82), rgba(255, 252, 249, 0.68)),
+    radial-gradient(circle at top right, rgba(180, 84, 47, 0.12), transparent 42%);
+}
+
+.story-card h3,
+.contact-copy h2,
+.section-copy h2 {
+  margin: 14px 0 8px;
+  font-size: clamp(2rem, 4vw, 3.3rem);
+  line-height: 0.95;
+  font-weight: 600;
+}
+
+.story-card p,
+.section-copy p,
+.contact-copy p,
+.product-copy p,
+.footer-note {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.stat {
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.stat strong {
+  display: block;
+  font-size: 1.45rem;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.collection-panel {
+  min-height: 286px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background:
+    linear-gradient(180deg, rgba(34, 22, 17, 0.05), rgba(34, 22, 17, 0.58)),
+    url("https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=80") center/cover;
+  color: #fff9f4;
+}
+
+.collection-panel p {
+  color: rgba(255, 249, 244, 0.82);
+}
+
+main {
+  display: grid;
+  gap: 22px;
+  margin-top: 22px;
+}
+
+.edit-section {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 22px;
+}
+
+.section-copy,
+.product-browser,
+.lookbook-card,
+.contact-panel {
+  padding: 30px;
+}
+
+.section-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.section-tag,
+.meta-pill,
+.contact-tag {
+  background: rgba(180, 84, 47, 0.1);
+  color: var(--accent-deep);
+}
+
+.trend-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.trend-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.trend-item:last-child {
+  border-bottom: 0;
+}
+
+.product-browser {
+  background: rgba(255, 251, 246, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.56);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+}
+
+.browser-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-chip {
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  background: #fffaf4;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.filter-chip.active,
+.filter-chip:hover {
+  background: var(--ink);
+  color: #fff8f1;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 420px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #fffdf9;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 45px rgba(75, 49, 30, 0.12);
+}
+
+.product-visual {
+  position: relative;
+  min-height: 260px;
+  overflow: hidden;
+}
+
+.product-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.product-card:hover .product-visual img {
+  transform: scale(1.05);
+}
+
+.product-meta {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  background: rgba(255, 249, 244, 0.84);
+  color: var(--accent-deep);
+  backdrop-filter: blur(12px);
+}
+
+.product-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 18px 20px;
+}
+
+.product-copy h3 {
+  margin: 0 0 6px;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.product-copy p {
+  margin: 0;
+}
+
+.price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.price-row strong {
+  font-size: 1.05rem;
+}
+
+.product-button {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--panel-strong);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.lookbook-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 22px;
+}
+
+.lookbook-card {
+  min-height: 420px;
+}
+
+.lookbook-feature {
+  background:
+    linear-gradient(180deg, rgba(30, 17, 10, 0.08), rgba(30, 17, 10, 0.58)),
+    url("https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=80") center/cover;
+  color: #fffaf4;
+  display: flex;
+  align-items: flex-end;
+}
+
+.lookbook-feature p {
+  color: rgba(255, 249, 244, 0.82);
+}
+
+.lookbook-stack {
+  display: grid;
+  gap: 22px;
+}
+
+.mini-card {
+  min-height: 199px;
+  display: flex;
+  align-items: flex-end;
+  padding: 24px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  color: #fffaf4;
+}
+
+.mini-card:first-child {
+  background:
+    linear-gradient(180deg, rgba(31, 20, 12, 0.08), rgba(31, 20, 12, 0.55)),
+    url("https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80") center/cover;
+}
+
+.mini-card:last-child {
+  background:
+    linear-gradient(180deg, rgba(31, 20, 12, 0.08), rgba(31, 20, 12, 0.55)),
+    url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80") center/cover;
+}
+
+.contact-panel {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 22px;
+}
+
+.contact-form {
+  display: grid;
+  gap: 14px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--ink);
+  outline: none;
+}
+
+.contact-form textarea {
+  min-height: 144px;
+  resize: vertical;
+}
+
+.footer-bar {
+  margin: 22px 0 32px;
+  padding: 22px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.footer-bar strong {
+  letter-spacing: 0.22em;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  animation: riseIn 0.85s ease forwards;
+}
+
+.reveal.delay-1 { animation-delay: 0.08s; }
+.reveal.delay-2 { animation-delay: 0.16s; }
+.reveal.delay-3 { animation-delay: 0.24s; }
+
+.hidden {
+  display: none !important;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1080px) {
+  .hero,
+  .edit-section,
+  .lookbook-grid,
+  .contact-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-panel,
+  .hero-side {
+    min-height: auto;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .page-shell {
+    width: min(100% - 20px, 1000px);
+    margin-top: 12px;
+  }
+
+  .site-header {
+    position: static;
+    padding: 16px;
+    align-items: flex-start;
+  }
+
+  .nav-links,
+  .header-tools,
+  .search-wrap {
+    width: 100%;
+  }
+
+  .hero-panel {
+    min-height: 560px;
+    padding: 24px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(3rem, 18vw, 5rem);
+  }
+
+  .section-copy,
+  .product-browser,
+  .lookbook-card,
+  .contact-panel,
+  .story-card,
+  .collection-panel {
+    padding: 22px;
+  }
+
+  .product-grid,
+  .form-row,
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-bar {
+    padding: 20px 22px;
+  }
+}
+</style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header reveal">
+      <div class="brand">
+        <div class="brand-mark">A</div>
+        <div class="brand-copy">
+          <strong>AZORTE</strong>
+          <span>New Season Atelier</span>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#new-edit">New Edit</a>
+        <a href="#collections">Collections</a>
+        <a href="#lookbook">Lookbook</a>
+        <a href="#contact">Studio</a>
+      </nav>
+
+      <div class="header-tools">
+        <label class="search-wrap" for="searchProducts">
+          <span>Search</span>
+          <input id="searchProducts" type="text" placeholder="Blazer, satin, cargo..." aria-label="Search the collection">
+        </label>
+        <button class="badge-button" type="button">Bag 02</button>
+      </div>
+    </header>
+
+    <section class="hero" id="new-edit">
+      <article class="hero-panel reveal delay-1">
+        <div class="hero-copy">
+          <span class="kicker">Spring / Summer 2026</span>
+          <h1>Quiet luxury with a sharper edge.</h1>
+          <p>AZORTE returns with fluid tailoring, sun-faded neutrals, and occasionwear that moves from gallery mornings to rooftop nights without losing its shape.</p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#collections">Shop The Edit</a>
+            <a class="secondary-button" href="#lookbook">View Lookbook</a>
+          </div>
+        </div>
+      </article>
+
+      <aside class="hero-side">
+        <section class="story-card reveal delay-2">
+          <span class="meta-pill">Brand Note</span>
+          <h3>Crafted like an editorial spread, built like a storefront.</h3>
+          <p>We’ve shifted the site toward a more premium fashion direction: richer typography, warmer tones, stronger imagery, and browsing that feels curated instead of crowded.</p>
+          <div class="stat-grid">
+            <div class="stat">
+              <strong>42</strong>
+              <span>New arrivals</span>
+            </div>
+            <div class="stat">
+              <strong>11</strong>
+              <span>Studio drops</span>
+            </div>
+            <div class="stat">
+              <strong>24h</strong>
+              <span>Dispatch promise</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="collection-panel reveal delay-3">
+          <span class="kicker">Featured Capsule</span>
+          <h3>After Hours</h3>
+          <p>Satin finishes, sculpted blazers, and understated shine for evenings that start late.</p>
+        </section>
+      </aside>
+    </section>
+
+    <main>
+      <section class="edit-section" id="collections">
+        <article class="section-copy reveal">
+          <div>
+            <span class="section-tag">Collection Overview</span>
+            <h2>Wardrobe building, not trend chasing.</h2>
+            <p>The new AZORTE mix is split across refined essentials, occasion statements, and off-duty layers. Everything here is designed to style together instead of competing for attention.</p>
+          </div>
+
+          <div class="trend-list">
+            <div class="trend-item">
+              <strong>Tailored Ease</strong>
+              <span>Relaxed suiting, softened structure</span>
+            </div>
+            <div class="trend-item">
+              <strong>Earth Gloss</strong>
+              <span>Clay, sand, espresso, and luminous ivory</span>
+            </div>
+            <div class="trend-item">
+              <strong>Day-to-Night</strong>
+              <span>Pieces that shift mood with one layer</span>
+            </div>
+          </div>
+        </article>
+
+        <section class="product-browser reveal delay-1">
+          <div class="browser-head">
+            <div>
+              <span class="section-tag">Shop Selects</span>
+              <h2 style="margin:10px 0 0;font-size:2.3rem;line-height:1;">Curated This Week</h2>
+            </div>
+            <div class="filters" role="tablist" aria-label="Product filters">
+              <button class="filter-chip active" type="button" data-filter="all">All</button>
+              <button class="filter-chip" type="button" data-filter="women">Women</button>
+              <button class="filter-chip" type="button" data-filter="men">Men</button>
+              <button class="filter-chip" type="button" data-filter="evening">Evening</button>
+            </div>
+          </div>
+
+          <div class="product-grid" id="productGrid">
+            <article class="product-card" data-category="women evening satin">
+              <div class="product-visual">
+                <img src="https://images.unsplash.com/photo-1495385794356-15371f348c31?auto=format&fit=crop&w=900&q=80" alt="Woman wearing a satin bronze dress">
+                <span class="product-meta">Best Seller</span>
+              </div>
+              <div class="product-copy">
+                <div>
+                  <h3>Satin Bronze Dress</h3>
+                  <p>Bias-cut evening silhouette with a liquid drape and soft open back.</p>
+                </div>
+                <div class="price-row">
+                  <strong>Rs. 4,990</strong>
+                  <button class="product-button" type="button">Add to Bag</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card" data-category="men tailoring blazer">
+              <div class="product-visual">
+                <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80" alt="Man wearing a caramel blazer">
+                <span class="product-meta">Tailoring</span>
+              </div>
+              <div class="product-copy">
+                <div>
+                  <h3>Caramel Line Blazer</h3>
+                  <p>Soft-shoulder blazer in a warm neutral tone built for smart layering.</p>
+                </div>
+                <div class="price-row">
+                  <strong>Rs. 5,490</strong>
+                  <button class="product-button" type="button">Add to Bag</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card" data-category="women off-duty knit">
+              <div class="product-visual">
+                <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80" alt="Woman in a knit set on a city street">
+                <span class="product-meta">New Drop</span>
+              </div>
+              <div class="product-copy">
+                <div>
+                  <h3>Ivory Knit Set</h3>
+                  <p>Minimal co-ord with elevated texture for polished everyday wear.</p>
+                </div>
+                <div class="price-row">
+                  <strong>Rs. 3,290</strong>
+                  <button class="product-button" type="button">Add to Bag</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card" data-category="men streetwear cargo">
+              <div class="product-visual">
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80" alt="Man in cargo trousers and layered streetwear">
+                <span class="product-meta">Off Duty</span>
+              </div>
+              <div class="product-copy">
+                <div>
+                  <h3>Sand Cargo Trousers</h3>
+                  <p>Tapered utility fit with lightweight structure and weekend ease.</p>
+                </div>
+                <div class="price-row">
+                  <strong>Rs. 2,890</strong>
+                  <button class="product-button" type="button">Add to Bag</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card" data-category="women evening set">
+              <div class="product-visual">
+                <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80" alt="Woman in an evening co-ord with gold accents">
+                <span class="product-meta">Event Edit</span>
+              </div>
+              <div class="product-copy">
+                <div>
+                  <h3>Noir Evening Set</h3>
+                  <p>Structured top and fluid skirt designed for a clean dramatic line.</p>
+                </div>
+                <div class="price-row">
+                  <strong>Rs. 6,290</strong>
+                  <button class="product-button" type="button">Add to Bag</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card" data-category="men women layering trench">
+              <div class="product-visual">
+                <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=80" alt="Model wearing a long trench coat">
+                <span class="product-meta">Studio Pick</span>
+              </div>
+              <div class="product-copy">
+                <div>
+                  <h3>Stone Trench Layer</h3>
+                  <p>Light outer layer with a sharp collar and a draped, easy silhouette.</p>
+                </div>
+                <div class="price-row">
+                  <strong>Rs. 5,990</strong>
+                  <button class="product-button" type="button">Add to Bag</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <section class="lookbook-grid" id="lookbook">
+        <article class="lookbook-card lookbook-feature reveal">
+          <div>
+            <span class="kicker">Lookbook / 01</span>
+            <h2 style="margin:12px 0 8px;font-size:3.1rem;line-height:0.95;">A softer palette, cut with confidence.</h2>
+            <p>The seasonal lookbook pairs fluid fabrics with architectural silhouettes so the collection feels calm, not flat.</p>
+            <div class="hero-actions">
+              <a class="primary-button" href="#contact">Book Styling</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="lookbook-stack reveal delay-1">
+          <article class="mini-card">
+            <div>
+              <span class="kicker">Studio Session</span>
+              <h3 style="margin:12px 0 8px;font-size:2rem;">Weekend layers in sand and smoke.</h3>
+            </div>
+          </article>
+          <article class="mini-card">
+            <div>
+              <span class="kicker">After Dark</span>
+              <h3 style="margin:12px 0 8px;font-size:2rem;">Occasion dressing without the noise.</h3>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact-panel reveal" id="contact">
+        <article class="contact-copy">
+          <span class="contact-tag">AZORTE Studio</span>
+          <h2>Style consults, campaign enquiries, and private previews.</h2>
+          <p>If this homepage becomes the base for a larger site, this section is already positioned to support customer enquiries, personal styling, and launch announcements.</p>
+          <div class="trend-list">
+            <div class="trend-item">
+              <strong>Visit</strong>
+              <span>Mumbai / Delhi / Bengaluru pop-ups</span>
+            </div>
+            <div class="trend-item">
+              <strong>Email</strong>
+              <span>studio@azorte.example</span>
+            </div>
+            <div class="trend-item">
+              <strong>Hours</strong>
+              <span>Monday to Saturday, 10:00 to 20:00</span>
+            </div>
+          </div>
+        </article>
+
+        <form class="contact-form">
+          <div class="form-row">
+            <input type="text" placeholder="Name">
+            <input type="email" placeholder="Email">
+          </div>
+          <div class="form-row">
+            <input type="text" placeholder="Phone">
+            <input type="text" placeholder="Purpose">
+          </div>
+          <textarea placeholder="Tell us what you’re shopping for or the kind of campaign / store page you want to build."></textarea>
+          <button class="submit-button" type="submit">Send Enquiry</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer-bar reveal delay-1">
+      <div>
+        <strong>AZORTE</strong>
+        <p class="footer-note">Elevated essentials, expressive evenings, and a storefront that now feels like a fashion brand.</p>
+      </div>
+      <div class="footer-note">© 2026 AZORTE. Crafted for a stronger first impression.</div>
+    </footer>
+  </div>
+
+<script>
+  const searchInput = document.getElementById("searchProducts");
+  const filterButtons = document.querySelectorAll(".filter-chip");
+  const productCards = document.querySelectorAll(".product-card");
+
+  let activeFilter = "all";
+
+  function applyFilters() {
+    const query = searchInput.value.trim().toLowerCase();
+
+    productCards.forEach((card) => {
+      const tags = card.dataset.category.toLowerCase();
+      const text = card.textContent.toLowerCase();
+      const matchesFilter = activeFilter === "all" || tags.includes(activeFilter);
+      const matchesSearch = !query || text.includes(query);
+      card.classList.toggle("hidden", !(matchesFilter && matchesSearch));
+    });
+  }
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      activeFilter = button.dataset.filter;
+      filterButtons.forEach((chip) => chip.classList.remove("active"));
+      button.classList.add("active");
+      applyFilters();
+    });
+  });
+
+  searchInput.addEventListener("input", applyFilters);
+
+  document.querySelectorAll(".contact-form, .product-button, .badge-button").forEach((element) => {
+    element.addEventListener("click", (event) => {
+      if (element.tagName === "FORM") {
+        event.preventDefault();
+      }
+    });
+  });
+</script>
+</body>
+</html>
